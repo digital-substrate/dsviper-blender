@@ -92,7 +92,7 @@ itself, pulled in at install time, ships under its own license (see
 
 At runtime, this Blender add-on bundles the `dsviper` Python package
 (downloaded from PyPI by the Blender Extensions packaging step), which
-is **proprietary** (PyPI classifier `License :: Other/Proprietary
-License`). See
+is **proprietary** (license expression
+`LicenseRef-DigitalSubstrate-Commercial-1.2`). See
 [https://pypi.org/project/dsviper/](https://pypi.org/project/dsviper/)
 for the package's licensing posture and contact information.
