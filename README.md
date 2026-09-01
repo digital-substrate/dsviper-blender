@@ -9,7 +9,7 @@ extensions on top of dsviper.
 
 ## Documentation
 
-Full documentation: https://docs.digitalsubstrate.io/reference-apps/
+Full documentation: https://docs.digitalsubstrate.io/
 
 Part of the [DevKit ecosystem](https://docs.digitalsubstrate.io/).
 
