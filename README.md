@@ -1,6 +1,6 @@
 # dsviper-blender
 
-Reference Blender 4.x add-on that embeds the [dsviper](https://pypi.org/project/dsviper/)
+Reference Blender 5.2 add-on that embeds the [dsviper](https://pypi.org/project/dsviper/)
 runtime. After installation, `import dsviper` works from any Blender Python
 script and from the scripting console.
 
@@ -34,13 +34,16 @@ dsviper-blender/
 python3 fetch_wheels.py
 #
 # Optional flags:
-#   --version 1.2.9           pin to a specific dsviper release
-#   --python-version 3.12     match Blender's embedded Python (5.x will move past 3.11)
+#   --version 1.2.34          pin to a specific dsviper release
+#   --python-version 3.13     match Blender's embedded Python (3.13, Blender 5.2, by default)
 
 # 2. Build the Blender extension.
 /Applications/Blender.app/Contents/MacOS/Blender --command extension build
 # Produces dsviper_add_on-<version>.zip in the current directory.
 ```
+
+To build for Blender 4.x, which embeds Python 3.11, pass `--python-version 3.11` and set
+`blender_version_min` to `"4.3.0"` in `blender_manifest.toml`.
 
 ## Install the add-on in Blender
 
@@ -52,7 +55,7 @@ python3 fetch_wheels.py
 ```
 >>> import dsviper
 >>> dsviper.version()
-(1, 2, 9)
+(1, 2, 34)
 ```
 
 ## Supported platforms
@@ -60,7 +63,7 @@ python3 fetch_wheels.py
 | Blender platform | pip platform tag           |
 |------------------|----------------------------|
 | `macos-arm64`    | `macosx_11_0_arm64`        |
-| `macos-x64`      | `macosx_10_9_x86_64`       |
+| `macos-x64`      | `macosx_10_15_x86_64`      |
 | `windows-x64`    | `win_amd64`                |
 | `linux-x64`      | `manylinux_2_28_x86_64`    |
 
@@ -73,10 +76,10 @@ When a new dsviper version ships on PyPI:
 
 ```bash
 # Update the manifest version
-sed -i '' 's/^version = ".*"/version = "1.2.9"/' blender_manifest.toml
+sed -i '' 's/^version = ".*"/version = "1.2.34"/' blender_manifest.toml
 
 # Re-fetch wheels and rebuild
-python3 fetch_wheels.py --version 1.2.9
+python3 fetch_wheels.py --version 1.2.34
 /Applications/Blender.app/Contents/MacOS/Blender --command extension build
 ```
 

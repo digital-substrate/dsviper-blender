@@ -3,9 +3,9 @@
 then rewrite the `wheels = [...]` block of blender_manifest.toml.
 
 Usage:
-    python3 fetch_wheels.py                 # dsviper==1.2.7, Python 3.11
-    python3 fetch_wheels.py --version 1.2.8
-    python3 fetch_wheels.py --python-version 3.12   # for future Blender 5.x
+    python3 fetch_wheels.py                 # dsviper==1.2.34, Python 3.13
+    python3 fetch_wheels.py --version 1.2.34
+    python3 fetch_wheels.py --python-version 3.11   # for Blender 4.x
 """
 
 import argparse
@@ -23,13 +23,13 @@ MANIFEST = ROOT / "blender_manifest.toml"
 # When Blender changes its embedded glibc / macOS minimum, update this map.
 PLATFORMS = {
     "macos-arm64":  "macosx_11_0_arm64",
-    "macos-x64":    "macosx_10_9_x86_64",
+    "macos-x64":    "macosx_10_15_x86_64",
     "windows-x64":  "win_amd64",
     "linux-x64":    "manylinux_2_28_x86_64",
 }
 
-DEFAULT_VERSION = "1.2.7"
-DEFAULT_PYTHON = "3.11"
+DEFAULT_VERSION = "1.2.34"
+DEFAULT_PYTHON = "3.13"
 
 
 def main() -> int:
